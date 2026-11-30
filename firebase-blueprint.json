@@ -1,0 +1,304 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, risk appetite, and weekly demo savings target.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the dashboard and profile."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar photo URL."
+        },
+        "riskProfile": {
+          "type": "string",
+          "enum": ["CONSERVATIVE", "BALANCED", "GROWTH"],
+          "description": "Illustrative risk preference."
+        },
+        "weeklyTargetInr": {
+          "type": "integer",
+          "description": "Target weekly illustrative savings amount in INR."
+        },
+        "weeklyReminderEnabled": {
+          "type": "boolean",
+          "description": "Whether weekly planning reminders are enabled."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "ADMIN"],
+          "description": "User role; only admins may escalate or change role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "riskProfile",
+        "weeklyTargetInr",
+        "weeklyReminderEnabled",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvestmentPlan": {
+      "title": "InvestmentPlan",
+      "description": "Illustrative demo investment plan catalog item managed by admins.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Plan display name (e.g., Starter Plan, Weekly Plan, Growth Plan, Premium Plan)."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Short plan description."
+        },
+        "minAmountInr": {
+          "type": "integer",
+          "description": "Illustrative minimum contribution in INR."
+        },
+        "illustrativeMonthlyRatePct": {
+          "type": "number",
+          "description": "Illustrative monthly example rate percentage."
+        },
+        "illustrativeWeeklyRatePct": {
+          "type": "number",
+          "description": "Illustrative weekly example rate percentage."
+        },
+        "durationMonths": {
+          "type": "integer",
+          "description": "Illustrative duration in months."
+        },
+        "planType": {
+          "type": "string",
+          "enum": ["STARTER", "WEEKLY", "GROWTH", "PREMIUM", "CUSTOM"],
+          "description": "Plan tier category."
+        },
+        "tierBadge": {
+          "type": "string",
+          "description": "Short badge label."
+        },
+        "weeklyOptionSupported": {
+          "type": "boolean",
+          "description": "Whether recurring weekly demo contributions are supported."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the demo plan is currently visible in the catalog."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "name",
+        "subtitle",
+        "minAmountInr",
+        "illustrativeMonthlyRatePct",
+        "illustrativeWeeklyRatePct",
+        "durationMonths",
+        "planType",
+        "tierBadge",
+        "weeklyOptionSupported",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvestmentPosition": {
+      "title": "InvestmentPosition",
+      "description": "A user's illustrative demo investment or weekly plan subscription.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "userEmail": {
+          "type": "string",
+          "description": "Owner email for admin oversight."
+        },
+        "planId": {
+          "type": "string",
+          "description": "Identifier of the chosen demo plan."
+        },
+        "planName": {
+          "type": "string",
+          "description": "Display name of the plan."
+        },
+        "planType": {
+          "type": "string",
+          "enum": ["STARTER", "WEEKLY", "GROWTH", "PREMIUM", "CUSTOM"],
+          "description": "Plan tier category."
+        },
+        "principalInr": {
+          "type": "number",
+          "description": "Illustrative invested principal in INR."
+        },
+        "weeklyContributionInr": {
+          "type": "number",
+          "description": "Optional recurring weekly illustrative contribution in INR."
+        },
+        "illustrativeMonthlyRatePct": {
+          "type": "number",
+          "description": "Illustrative monthly example rate percentage."
+        },
+        "durationMonths": {
+          "type": "integer",
+          "description": "Planned illustrative duration in months."
+        },
+        "cyclesCompleted": {
+          "type": "integer",
+          "description": "Number of illustrative cycles simulated/completed."
+        },
+        "illustrativeCurrentValueInr": {
+          "type": "number",
+          "description": "Illustrative projected current value in INR."
+        },
+        "frequency": {
+          "type": "string",
+          "enum": ["ONE_TIME", "WEEKLY", "MONTHLY"],
+          "description": "Contribution cadence."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "PAUSED", "COMPLETED", "CLOSED"],
+          "description": "Lifecycle status of the illustrative position."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "planId",
+        "planName",
+        "planType",
+        "principalInr",
+        "weeklyContributionInr",
+        "illustrativeMonthlyRatePct",
+        "durationMonths",
+        "cyclesCompleted",
+        "illustrativeCurrentValueInr",
+        "frequency",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvestmentTransaction": {
+      "title": "InvestmentTransaction",
+      "description": "Illustrative demo transaction ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "investmentId": {
+          "type": "string",
+          "description": "Related InvestmentPosition document ID."
+        },
+        "planName": {
+          "type": "string",
+          "description": "Display name of the plan."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["PLAN_START", "WEEKLY_DEPOSIT", "DEMO_RETURN", "WITHDRAWAL"],
+          "description": "Demo transaction category."
+        },
+        "amountInr": {
+          "type": "number",
+          "description": "Illustrative transaction amount in INR."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["COMPLETED", "PENDING", "CANCELLED"],
+          "description": "Demo transaction status."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note describing the demo event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "investmentId",
+        "planName",
+        "type",
+        "amountInr",
+        "status",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores user profile preferences and weekly savings targets."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/InvestmentPlan" },
+      "description": "Catalog of illustrative demo investment plans."
+    },
+    "/investments/{investmentId}": {
+      "schema": { "$ref": "#/entities/InvestmentPosition" },
+      "description": "User-scoped illustrative demo investment positions."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/InvestmentTransaction" },
+      "description": "User-scoped illustrative demo transaction history."
+    }
+  }
+}

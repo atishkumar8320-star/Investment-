@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Invest Money</string>
+    <string name="app_tagline">Smart Investment Planning &amp; Demo Tracker</string>
+    <string name="important_notice_title">Important Notice</string>
+    <string name="important_notice_body">All investment figures and returns are illustrative examples only. No guaranteed returns or actual investment services are offered by this demo application.</string>
+    <string name="auth_sign_in_tab">Sign In</string>
+    <string name="auth_sign_up_tab">Sign Up</string>
+    <string name="auth_google_button">Continue with Google</string>
+    <string name="auth_google_signup_button">Sign Up with Google</string>
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_plans">Plans</string>
+    <string name="nav_calculators">Calc</string>
+    <string name="nav_history">Ledger</string>
+    <string name="nav_profile">Profile</string>
+    <string name="reports_title">Investment Reports</string>
+    <string name="admin_title">Admin Dashboard</string>
+</resources>

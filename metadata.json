@@ -1,0 +1,6 @@
+{
+  "name": "Invest Money",
+  "description": "Smart investment tracking and financial planning demo application with illustrative plans, calculators, transaction history, and portfolio reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
